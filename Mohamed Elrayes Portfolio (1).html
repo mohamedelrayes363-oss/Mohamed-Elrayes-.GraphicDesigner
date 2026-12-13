@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Elrayes | Web Developer & Graphic Designer</title>
+    <!-- Brand Favicon matching WebDEVELOPER GraphicDesigner (3).png -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23060926'/%3E%3Cstop offset='100%25' stop-color='%23141c7a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-family='Arial Black, sans-serif' font-weight='900' font-size='44' text-anchor='middle' fill='%232589ff'%3EME%3C/text%3E%3Ctext x='47' y='64' font-family='Arial Black, sans-serif' font-weight='900' font-size='44' text-anchor='middle' fill='%23ffffff'%3EME%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo, Tajawal & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'Tajawal', 'sans-serif'],
+                        english: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #06080f;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Particle Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Ambient Radial Glows */
+        .ambient-glow-1 {
+            position: fixed;
+            top: -15%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, rgba(6, 8, 15, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            animation: floatGlow 12s ease-in-out infinite alternate;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: -15%;
+            left: -10%;
+            width: 55vw;
+            height: 55vw;
+            background: radial-gradient(circle, rgba(0, 245, 212, 0.12) 0%, rgba(6, 8, 15, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            animation: floatGlow 15s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-30px, 25px) scale(1.1); }
+        }
+
+        /* Glassmorphism Surfaces */
+        .glass-nav {
+            background: rgba(6, 8, 15, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(17, 24, 39, 0.72), rgba(9, 13, 24, 0.85));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 18px 40px -12px rgba(37, 99, 235, 0.22);
+        }
+
+        /* Brand Gradient Text & Banner Styles */
+        .text-gradient {
+            background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 50%, #00f5d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-banner-bg {
+            background: linear-gradient(135deg, #060926 0%, #0d155c 52%, #141c7a 100%);
+        }
+
+        .text-3d-brand {
+            color: #ffffff;
+            text-shadow: 3px 3px 0px #2589ff, 6px 6px 0px rgba(13, 21, 92, 0.65);
+        }
+
+        /* WhatsApp Button Glow */
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.65);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Fullscreen Intro Splash & Docking Hero Visual */
+        #intro-backdrop {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #0d155c 0%, #050714 100%);
+            z-index: 9990;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #flying-hero-card {
+            position: fixed;
+            z-index: 9995;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            border-radius: 0px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+            transition: all 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        #flying-hero-card.docked {
+            cursor: default;
+            border-radius: 1.75rem;
+            box-shadow: 0 20px 50px rgba(37, 137, 255, 0.25), 0 0 0 2px rgba(56, 189, 248, 0.38);
+        }
+
+        @keyframes slideInReview {
+            from {
+                opacity: 0;
+                transform: translateY(-16px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .review-enter {
+            animation: slideInReview 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #06080f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2589ff;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-400 selection:text-slate-950">
+
+    <!-- Interactive Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Fullscreen Intro Backdrop -->
+    <div id="intro-backdrop"></div>
+
+    <!-- Fullscreen Intro / Docking Hero Card -->
+    <div id="flying-hero-card" title="اضغط للدخول فوراً">
+        <div class="relative w-full h-full brand-banner-bg flex flex-col items-center justify-center p-4 sm:p-6 select-none overflow-hidden">
+            <!-- Official uploaded site banner image -->
+            <img id="uploaded-brand-img"
+                 src="WebDEVELOPER  GraphicDesigner (3).png"
+                 alt="Mohamed Elrayes - Web Developer & Graphic Designer"
+                 onerror="this.style.display='none'; document.getElementById('vector-brand-banner').classList.remove('hidden');"
+                 class="w-full h-full object-contain relative z-10">
+
+            <!-- Matching Fallback Banner if image file is not yet placed alongside HTML -->
+            <div id="vector-brand-banner" class="hidden relative z-10 w-full max-w-2xl flex flex-col items-center justify-center px-3 py-4 text-center">
+                <div class="w-full flex items-center justify-center gap-3 sm:gap-5 mb-2">
+                    <svg viewBox="0 0 140 105" class="w-20 h-16 sm:w-28 sm:h-20 shrink-0 drop-shadow-lg">
+                        <rect x="24" y="20" width="84" height="58" rx="6" fill="#93c5fd" stroke="#38bdf8" stroke-width="3"/>
+                        <rect x="30" y="26" width="72" height="44" rx="3" fill="#e0f2fe"/>
+                        <text x="45" y="43" font-family="monospace" font-weight="bold" font-size="11" fill="#0284c7">&lt;/&gt;</text>
+                        <rect x="36" y="49" width="44" height="4" rx="2" fill="#38bdf8"/>
+                        <rect x="36" y="57" width="32" height="4" rx="2" fill="#7dd3fc"/>
+                        <rect x="4" y="80" width="124" height="6" rx="3" fill="#38bdf8"/>
+                        <rect x="96" y="10" width="34" height="44" rx="4" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+                        <rect x="10" y="48" width="38" height="28" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+                    </svg>
+                    <div dir="ltr" class="font-english font-black text-2xl sm:text-4xl md:text-5xl text-[#2589ff] tracking-wider drop-shadow">
+                        01019853631
+                    </div>
+                </div>
+                <div dir="ltr" class="relative w-full flex flex-col items-center leading-none my-1">
+                    <h2 class="font-english font-black text-4xl sm:text-6xl md:text-7xl tracking-tight text-3d-brand">MOHAMED</h2>
+                    <div class="relative flex items-center justify-center mt-1">
+                        <h2 class="font-english font-black text-4xl sm:text-6xl md:text-7xl tracking-tight text-3d-brand">ELRAYES</h2>
+                        <svg viewBox="0 0 90 70" class="w-12 h-10 sm:w-16 sm:h-14 -mr-2 sm:-mr-3 mt-3 shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]">
+                            <polygon points="24,10 74,6 70,40 20,44" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+                            <polygon points="20,44 70,40 82,58 12,62" fill="#334155"/>
+                            <polygon points="25,47 66,44 73,54 19,57" fill="#7dd3fc"/>
+                        </svg>
+                    </div>
+                </div>
+                <p dir="ltr" class="font-english font-extrabold text-sm sm:text-xl md:text-2xl text-[#2589ff] tracking-wide mt-3">
+                    WebDEVELOPER <span class="text-sky-400 mx-1">|</span> Graphic Designer
+                </p>
+            </div>
+
+            <!-- Card Footer Badge -->
+            <div id="hero-card-footer" class="absolute bottom-3 inset-x-3 z-20 flex items-center justify-between bg-slate-950/80 backdrop-blur-md border border-sky-400/20 rounded-2xl px-4 py-2.5">
+                <div class="text-right">
+                    <p class="font-english font-bold text-xs sm:text-sm text-white leading-tight">Mohamed Elrayes</p>
+                    <p class="text-[11px] text-sky-400">Web Developer &bull; Graphic Designer</p>
+                </div>
+                <div class="flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-xl">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span dir="ltr" class="font-english text-xs font-bold text-emerald-300">01019853631</span>
+                </div>
+            </div>
+
+            <!-- Splash Hint -->
+            <div id="splash-hint" class="absolute top-6 inset-x-0 z-20 flex justify-center pointer-events-none">
+                <span class="bg-white/10 backdrop-blur-md border border-white/15 text-slate-200 text-xs sm:text-sm px-4 py-1.5 rounded-full animate-bounce">
+                    مرحباً بك في عالم الإبداع... (اضغط للدخول فوراً)
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="glass-nav fixed top-0 inset-x-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#0d155c] via-[#2589ff] to-cyan-400 p-[2px] shadow-lg shadow-blue-500/25 group-hover:scale-105 transition">
+                        <div class="w-full h-full bg-[#060926] rounded-[14px] flex items-center justify-center font-english font-black text-lg text-3d-brand">
+                            ME
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-english font-bold text-base sm:text-lg text-white leading-none tracking-tight">Mohamed Elrayes</span>
+                        <span class="text-[11px] sm:text-xs text-sky-400 font-semibold mt-1">Web Developer & Graphic Designer</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-300">
+                    <a href="#home" class="hover:text-sky-400 transition py-2">الرئيسية</a>
+                    <a href="#statuses" class="hover:text-sky-400 transition py-2">حالاتنا</a>
+                    <a href="#features" class="hover:text-sky-400 transition py-2">نتميز بإيه</a>
+                    <a href="#reviews" class="hover:text-sky-400 transition py-2">آراء عملائنا</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/201019853631?text=السلام%20عليكم%20يا%20بشمهندس%20محمد%20الريس،%20حابب%20أستفسر%20عن%20خدماتك"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="whatsapp-btn text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg sm:text-xl"></i>
+                        <span dir="ltr" class="font-english tracking-wide">01019853631</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden w-11 h-11 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-200 text-xl transition">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-950/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400 font-bold transition">الرئيسية</a>
+            <a href="#statuses" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400 font-bold transition">حالاتنا</a>
+            <a href="#features" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400 font-bold transition">نتميز بإيه</a>
+            <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400 font-bold transition">آراء عملائنا</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24">
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-[86vh] flex items-center py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div class="lg:col-span-6 text-right space-y-6 order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-300 text-xs sm:text-sm font-bold">
+                            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span>
+                            <span>متاح الآن لاستلام مشاريع تصميم وبرمجة جديدة</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
+                            أهلاً بك في عالم
+                            <span class="block font-english text-gradient mt-2 text-3xl sm:text-5xl lg:text-[52px]">
+                                Mohamed Elrayes
+                            </span>
+                        </h1>
+
+                        <p class="text-lg sm:text-xl font-bold text-slate-200">
+                            مطور مواقع إلكترونية محترف &bull; مصمم جرافيك وهويات بصرية إبداعية
+                        </p>
+
+                        <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            بنحول أفكارك لواقع رقمي مبهر! سواء كنت محتاج موقع إلكتروني سريع وعصري يرفع مبيعاتك، أو تصميمات سوشيال ميديا وهوية بصرية تخطف الأنظار من أول ثانية — إحنا هنا عشان ننفذ رؤيتك بأعلى جودة وأسرع وقت.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="https://wa.me/201019853631?text=أهلاً%20يا%20محمد،%20عايز%20أبدأ%20مشروع%20جديد%20معاك"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="whatsapp-btn text-white font-extrabold text-base sm:text-lg px-7 py-4 rounded-2xl flex items-center gap-3">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>تواصل واتساب: <span dir="ltr" class="font-english">01019853631</span></span>
+                            </a>
+
+                            <a href="#statuses" class="px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-sky-400/40 text-white font-bold text-base transition flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-play text-sky-400"></i>
+                                <span>شاهد حالاتنا</span>
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg">
+                            <div class="glass-card rounded-2xl p-3.5 text-center">
+                                <div class="font-english font-extrabold text-xl sm:text-2xl text-sky-400">+150</div>
+                                <div class="text-xs text-slate-400 mt-0.5">تصميم وموقع منجز</div>
+                            </div>
+                            <div class="glass-card rounded-2xl p-3.5 text-center">
+                                <div class="font-english font-extrabold text-xl sm:text-2xl text-cyan-400">100%</div>
+                                <div class="text-xs text-slate-400 mt-0.5">رضا العملاء</div>
+                            </div>
+                            <div class="glass-card rounded-2xl p-3.5 text-center">
+                                <div class="font-english font-extrabold text-xl sm:text-2xl text-emerald-400">24/7</div>
+                                <div class="text-xs text-slate-400 mt-0.5">دعم وتواصل سريع</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 order-1 lg:order-2 flex justify-center">
+                        <div id="hero-target-slot" class="relative w-full max-w-[560px] aspect-[16/10] rounded-[1.75rem] border-2 border-dashed border-sky-400/25 bg-slate-900/30 flex items-center justify-center"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin-Only Statuses Section (حالاتنا وأحدث التصميمات) -->
+        <section id="statuses" class="py-16 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
+                    <div class="inline-flex items-center gap-2">
+                        <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-sky-400/15 text-sky-300 border border-sky-400/30">
+                            حالات اليوم &bull; اضغط على أي حالة للمشاهدة
+                        </span>
+                        <button type="button" id="admin-lock-btn" onclick="handleAdminButtonClick()" title="إدارة الحالات"
+                                class="w-8 h-8 rounded-full bg-white/5 hover:bg-sky-400/20 border border-white/10 text-slate-400 hover:text-sky-300 flex items-center justify-center text-xs transition">
+                            <i id="admin-lock-icon" class="fa-solid fa-lock"></i>
+                        </button>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">
+                        حالاتنا و <span class="text-gradient">أحدث التصميمات</span>
+                    </h2>
+                    <p id="admin-status-badge" class="hidden text-xs text-emerald-400 font-bold">
+                        <i class="fa-solid fa-shield-halved ml-1"></i>
+                        وضع المشرف مُفعّل — يمكنك إضافة أو حذف الحالات الآن
+                        <button type="button" onclick="logoutAdmin()" class="underline text-rose-400 hover:text-rose-300 mr-2">(تسجيل خروج)</button>
+                    </p>
+                </div>
+
+                <!-- Hidden File Input for Admin Status Uploads -->
+                <input type="file" id="story-file-input" accept="image/*" multiple class="hidden">
+
+                <!-- Circular Statuses Row -->
+                <div id="stories-strip" class="flex items-center justify-start lg:justify-center gap-5 sm:gap-6 overflow-x-auto pb-4 px-2"></div>
+            </div>
+        </section>
+
+        <!-- Features Section (نتميز بإيه) -->
+        <section id="features" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-blue-500/15 text-sky-300 border border-blue-500/30">
+                        ليه تختار Mohamed Elrayes؟
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
+                        بإيه <span class="text-gradient">نتميز</span> عن غيرنا؟
+                    </h2>
+                    <p class="text-slate-400 text-base sm:text-lg">
+                        بنجمع بين قوة البرمجة الحديثة وسحر التصميم الجرافيكي عشان نطلعلك شغل متكامل ينافس بقوة في السوق.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card rounded-3xl p-7 space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-2xl">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">تطوير مواقع احترافية</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            برمجة مواقع سريعة، متجاوبة مع كل الشاشات والموبايلات، بتصميمات تفاعلية حديثة وتجربة مستخدم سلسة.
+                        </p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-7 space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 text-2xl">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">تصميم جرافيك إبداعي</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            تصميم شعارات (Logos)، هويات بصرية كاملة، وبوستات سوشيال ميديا احترافية تبرز علامتك التجارية.
+                        </p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-7 space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">سرعة ودقة في التنفيذ</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            نحترم وقتك ومواعيدك؛ بنسلمك مشروعك في الوقت المتفق عليه مع الاهتمام بأدق التفاصيل الفنية والجمالية.
+                        </p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-7 space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">تواصل مباشر ودعم مستمر</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            متابعة خطوة بخطوة على واتساب وتعديلات مرنة لحد ما تكون راضي عن النتيجة بنسبة 100%.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Reviews Section (آراء عملائنا) -->
+        <section id="reviews" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                        ثقة عملائنا سر نجاحنا
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
+                        آراء <span class="text-gradient">عملائنا</span>
+                    </h2>
+                    <p class="text-slate-400 text-base sm:text-lg">
+                        شرفتنا بزيارتك أو تعاملت معانا؟ اكتب رأيك وتقييمك دلوقتي وهيتنشر فوراً!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Instant Review Form -->
+                    <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 border border-sky-400/25 lg:sticky lg:top-28">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-11 h-11 rounded-2xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-comment-dots"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-extrabold text-white">أضف رأيك الآن</h3>
+                                <p class="text-xs text-slate-400">شاركنا تجربتك مع خدماتنا</p>
+                            </div>
+                        </div>
+
+                        <form id="review-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-300 mb-1.5">الاسم الكريم *</label>
+                                <input type="text" id="reviewer-name" required placeholder="مثال: أحمد محمود"
+                                       class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 focus:border-sky-400 focus:outline-none text-white placeholder-slate-500 transition">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-slate-300 mb-1.5">الخدمة أو التخصص</label>
+                                <select id="reviewer-service"
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 focus:border-sky-400 focus:outline-none text-white transition">
+                                    <option value="تطوير موقع إلكتروني">تطوير موقع إلكتروني (Web Development)</option>
+                                    <option value="تصميم جرافيك وهوية">تصميم جرافيك وهوية (Graphic Design)</option>
+                                    <option value="تصميم سوشيال ميديا">تصميم سوشيال ميديا</option>
+                                    <option value="تصميمات تعليمية وشهادات">تصميمات تعليمية وشهادات</option>
+                                    <option value="زائر للموقع">زائر للموقع</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-slate-300 mb-1.5">تقييمك</label>
+                                <div id="star-selector" class="flex items-center gap-2 text-2xl cursor-pointer select-none">
+                                    <i data-star="1" class="fa-solid fa-star text-amber-400 transition hover:scale-110"></i>
+                                    <i data-star="2" class="fa-solid fa-star text-amber-400 transition hover:scale-110"></i>
+                                    <i data-star="3" class="fa-solid fa-star text-amber-400 transition hover:scale-110"></i>
+                                    <i data-star="4" class="fa-solid fa-star text-amber-400 transition hover:scale-110"></i>
+                                    <i data-star="5" class="fa-solid fa-star text-amber-400 transition hover:scale-110"></i>
+                                    <span id="rating-label" class="text-xs text-slate-400 mr-2 font-bold">(5 من 5 ممتاز)</span>
+                                </div>
+                                <input type="hidden" id="reviewer-rating" value="5">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-slate-300 mb-1.5">رأيك وتعليقك *</label>
+                                <textarea id="reviewer-comment" rows="3" required placeholder="اكتب رأيك في الشغل أو الموقع هنا..."
+                                          class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 focus:border-sky-400 focus:outline-none text-white placeholder-slate-500 transition resize-none"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#2589ff] via-sky-500 to-cyan-400 hover:opacity-95 text-white font-extrabold text-base shadow-lg shadow-blue-500/25 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>نشر الرأي فوراً</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Reviews Wall -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex items-center justify-between px-2">
+                            <span class="text-sm font-bold text-slate-300">
+                                إجمالي الآراء المسجلة: <span id="reviews-count" class="text-sky-400 font-english text-base">10</span>
+                            </span>
+                            <span class="text-xs text-emerald-400 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                آراء موثقة من عملائنا
+                            </span>
+                        </div>
+
+                        <div id="reviews-list" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final WhatsApp CTA Banner -->
+        <section id="contact" class="py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="relative rounded-[2rem] overflow-hidden p-8 sm:p-12 lg:p-16 border border-sky-400/30 brand-banner-bg text-center space-y-6 shadow-2xl">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-bold">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>تواصل مباشر وسريع على مدار اليوم</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+                        جاهز تبدأ مشروعك الجاي مع <span class="font-english text-gradient">Mohamed Elrayes</span>؟
+                    </h2>
+
+                    <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto">
+                        ابعتلنا تفاصيل فكرتك أو التصميم اللي محتاجه دلوقتي على واتساب وهنرد عليك فوراً بكل التفاصيل والأسعار.
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="https://wa.me/201019853631?text=السلام%20عليكم%20يا%20محمد،%20عايز%20أتواصل%20معاك%20بخصوص%20شغل"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="whatsapp-btn text-white font-black text-lg sm:text-xl px-8 py-4 rounded-2xl flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+                            <span>تواصل الآن: <span dir="ltr" class="font-english">01019853631</span></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-slate-950/85 backdrop-blur-md py-8 text-center">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p id="footer-copyright" class="text-slate-400 text-sm select-none">
+                &copy; 2026 جميع الحقوق محفوظة لـ <span class="font-english font-bold text-white">Mohamed Elrayes</span> - Web Developer & Graphic Designer
+            </p>
+            <a href="https://wa.me/201019853631" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-bold text-sm flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span dir="ltr" class="font-english">01019853631</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201019853631?text=السلام%20عليكم%20يا%20محمد%20الريس"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="تواصل واتساب"
+       class="fixed bottom-6 left-6 z-40 whatsapp-btn w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-white text-2xl sm:text-3xl shadow-2xl">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Secret Admin PIN Modal (No Password Hints) -->
+    <div id="admin-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-lg">
+        <div class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 border border-sky-400/35 space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white">دخول المشرف</h3>
+                        <p class="text-xs text-slate-400">خاص بصاحب الموقع فقط</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAdminModal()" aria-label="إغلاق" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-1.5">أدخل رمز المشرف</label>
+                    <input type="password" id="admin-pin-input" required autocomplete="off"
+                           class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-white/15 focus:border-sky-400 focus:outline-none text-white text-center font-english text-lg tracking-widest">
+                </div>
+
+                <button type="submit"
+                        class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#2589ff] to-cyan-400 text-slate-950 font-black text-base transition hover:opacity-95">
+                    تأكيد الدخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fullscreen Story Viewer Lightbox -->
+    <div id="design-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-6 bg-slate-950/92 backdrop-blur-xl">
+        <div class="relative w-full max-w-4xl bg-slate-900/95 border border-sky-400/30 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+            <div id="story-progress-container" class="flex gap-1.5 px-4 pt-3"></div>
+
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#2589ff] to-cyan-400 p-[2px]">
+                        <div class="w-full h-full bg-[#060926] rounded-full flex items-center justify-center font-english font-extrabold text-xs text-white">ME</div>
+                    </div>
+                    <div>
+                        <h4 id="lightbox-title" class="text-white font-extrabold text-sm sm:text-base leading-tight">حالة جديدة</h4>
+                        <p id="lightbox-subtitle" class="text-xs text-sky-400">Mohamed Elrayes</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a id="lightbox-whatsapp-link" href="https://wa.me/201019853631" target="_blank" rel="noopener noreferrer"
+                       class="whatsapp-btn text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>تواصل على واتساب</span>
+                    </a>
+                    <button onclick="closeLightbox()" aria-label="إغلاق" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-500/20 hover:text-rose-400 text-slate-200 flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative flex-1 bg-black/70 flex items-center justify-center p-4 sm:p-6 overflow-auto min-h-[340px] sm:min-h-[460px]">
+                <button onclick="navigateLightbox(-1)" aria-label="السابق" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-sky-400 hover:text-slate-950 text-white border border-white/15 flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <button onclick="navigateLightbox(1)" aria-label="التالي" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-sky-400 hover:text-slate-950 text-white border border-white/15 flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div id="lightbox-stage" class="w-full flex items-center justify-center"></div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-slate-950/90 border-t border-white/10 text-center">
+                <p id="lightbox-desc" class="text-slate-300 text-xs sm:text-sm"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <script>
+        /* =====================================================================
+           FIXED GITHUB STATUSES (All 9 images from your folder)
+           Supports automatic .jpg / .png extension fallback if needed.
+           ===================================================================== */
+        const FIXED_GITHUB_STATUSES = [
+            { id: 'gh-1', title: 'إعلان عن برجر', image: 'اعلان عن برجر.jpg', time: 'حالة مميزة', fixed: true },
+             { id: 'gh-2', title: ' اعلان عن بيتزا', image: ' اعلان عن بيتزا.jpeg', time: 'حالة مميزة', fixed: true },
+            { id: 'gh-3', title: 'إعلان مشروب', image: 'اعلان مشروب.jpg', time: 'حالة مميزة', fixed: true },
+            { id: 'gh-4', title: 'أوائل 1', image: 'اوائل 1.jpg', time: 'حالة مميزة', fixed: true },
+            { id: 'gh-5', title: 'أوائل 2', image: 'اوائل 2.jpg', time: 'حالة مميزة', fixed: true },
+            { id: 'gh-6', title: 'شهادة تقدير', image: 'شهاده تقدير.jpg', time: 'حالة مميزة', fixed: true },
+            { id: 'gh-7', title: 'تشكيلة أعمال', image: 'صورخ خلفيه.jpg', time: 'حالة مميزة', fixed: true },
+            { id: 'gh-8', title: 'غلاف كتاب', image: 'غلاف كتاب.jpg', time: 'حالة مميزة', fixed: true },
+            { id: 'gh-9', title: 'غلاف ملزمه', image: 'غلاف ملزمه.jpg', time: 'حالة مميزة', fixed: true },
+            { id: 'gh-9', title: 'اعلان مدرس ', image: 'اعلان مدرس.png', time: 'حالة مميزة', fixed: true },
+            { id: 'gh-9', title: ' اعلان حجز العام لجديد', image: 'حجز العام الجديد.jpg', time: 'حالة مميزة', fixed: true },
+        ];
+
+        // Automatic fallback handler between .jpg and .png
+        function handleStatusImgError(imgEl) {
+            const currentSrc = imgEl.getAttribute('src') || '';
+            const triedPng = imgEl.getAttribute('data-tried-png') === '1';
+            const triedJpg = imgEl.getAttribute('data-tried-jpg') === '1';
+
+            if (currentSrc.toLowerCase().endsWith('.jpg') && !triedPng) {
+                imgEl.setAttribute('data-tried-png', '1');
+                imgEl.src = currentSrc.slice(0, -4) + '.png';
+                return;
+            }
+            if (currentSrc.toLowerCase().endsWith('.png') && !triedJpg) {
+                imgEl.setAttribute('data-tried-jpg', '1');
+                imgEl.src = currentSrc.slice(0, -4) + '.jpg';
+                return;
+            }
+            imgEl.onerror = null;
+            imgEl.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23090d24'/%3E%3Ctext x='100' y='108' font-family='Arial, sans-serif' font-size='22' font-weight='bold' fill='%232589ff' text-anchor='middle'%3EMohamed Elrayes%3C/text%3E%3C/svg%3E";
+        }
+
+        /* =====================================================================
+           1. FULLSCREEN INTRO -> DOCKING HERO BANNER ANIMATION
+           ===================================================================== */
+        const flyingCard = document.getElementById('flying-hero-card');
+        const introBackdrop = document.getElementById('intro-backdrop');
+        const targetSlot = document.getElementById('hero-target-slot');
+        const splashHint = document.getElementById('splash-hint');
+        let isDocked = false;
+
+        function dockHeroCard() {
+            if (!targetSlot) return;
+            const rect = targetSlot.getBoundingClientRect();
+            flyingCard.style.top = rect.top + 'px';
+            flyingCard.style.left = rect.left + 'px';
+            flyingCard.style.width = rect.width + 'px';
+            flyingCard.style.height = rect.height + 'px';
+            flyingCard.classList.add('docked');
+
+            if (!isDocked) {
+                isDocked = true;
+                introBackdrop.style.opacity = '0';
+                splashHint.style.opacity = '0';
+                setTimeout(() => {
+                    introBackdrop.style.display = 'none';
+                    splashHint.style.display = 'none';
+                }, 800);
+
+                setTimeout(() => {
+                    flyingCard.style.transition = 'none';
+                    flyingCard.style.position = 'relative';
+                    flyingCard.style.top = '0';
+                    flyingCard.style.left = '0';
+                    flyingCard.style.width = '100%';
+                    flyingCard.style.height = '100%';
+                    targetSlot.appendChild(flyingCard);
+                }, 1150);
+            }
+        }
+
+        window.addEventListener('load', () => setTimeout(dockHeroCard, 2200));
+        flyingCard.addEventListener('click', () => {
+            if (!isDocked) dockHeroCard();
+        });
+
+        /* =====================================================================
+           2. ANIMATED PARTICLE BACKGROUND
+           ===================================================================== */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.size = Math.random() * 2.2 + 0.8;
+                this.color = Math.random() > 0.5 ? 'rgba(37, 137, 255, 0.75)' : 'rgba(0, 245, 212, 0.65)';
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        const force = (mouse.radius - dist) / mouse.radius;
+                        this.x -= (dx / dist) * force * 1.4;
+                        this.y -= (dy / dist) * force * 1.4;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 14000), 90);
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+
+        function animateBackground() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 130)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateBackground);
+        }
+
+        resizeCanvas();
+        animateBackground();
+
+        /* =====================================================================
+           3. MOBILE MENU & TOAST NOTIFICATIONS
+           ===================================================================== */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        function showToast(message, isError = false) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = isError ? 'border-rose-500/60' : 'border-sky-400/50';
+            const iconClass = isError ? 'fa-circle-exclamation text-rose-400' : 'fa-circle-check text-sky-400';
+            toast.className = `bg-slate-900/95 border ${borderClass} text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-bold review-enter`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass} text-lg"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.4s ease';
+                setTimeout(() => toast.remove(), 400);
+            }, 3200);
+        }
+
+        /* =====================================================================
+           4. ADMIN-ONLY STATUS MANAGER (SHA-256 Protected)
+           ===================================================================== */
+        const ADMIN_HASHES = [
+            "62080a4018725a0efed61fa77ac5c5b4825107cf7d1d62d5be7a3548c6fa1da1",
+            "83d6a22f3fd9b9f11f8953548da021c971d29c67ba3680e7bfbe3d4131c8b9eb"
+        ];
+
+        let isAdminAuthenticated = sessionStorage.getItem('elrayes_admin_auth') === '1';
+
+        async function sha256Hex(text) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer))
+                .map(b => b.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        function updateAdminUI() {
+            const lockIcon = document.getElementById('admin-lock-icon');
+            const lockBtn = document.getElementById('admin-lock-btn');
+            const badge = document.getElementById('admin-status-badge');
+
+            if (isAdminAuthenticated) {
+                lockIcon.className = 'fa-solid fa-lock-open text-emerald-400';
+                lockBtn.classList.add('border-emerald-400/40', 'bg-emerald-500/15');
+                badge.classList.remove('hidden');
+            } else {
+                lockIcon.className = 'fa-solid fa-lock';
+                lockBtn.classList.remove('border-emerald-400/40', 'bg-emerald-500/15');
+                badge.classList.add('hidden');
+            }
+            renderStoriesStrip();
+        }
+
+        function handleAdminButtonClick() {
+            if (isAdminAuthenticated) {
+                document.getElementById('story-file-input').click();
+            } else {
+                openAdminModal();
+            }
+        }
+
+        function openAdminModal() {
+            if (isAdminAuthenticated) {
+                showToast('وضع المشرف مُفعّل بالفعل');
+                return;
+            }
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('admin-pin-input').value = '';
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem('elrayes_admin_auth');
+            updateAdminUI();
+            showToast('تم تسجيل الخروج من وضع المشرف');
+        }
+
+        // Secret shortcut: Ctrl + Shift + M
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'M' || e.key === 'm')) {
+                e.preventDefault();
+                openAdminModal();
+            }
+        });
+
+        // Secret trigger: Triple-clicking footer copyright
+        let footerTapCount = 0;
+        let footerTapTimer = null;
+        document.getElementById('footer-copyright').addEventListener('click', () => {
+            footerTapCount++;
+            clearTimeout(footerTapTimer);
+            if (footerTapCount >= 3) {
+                footerTapCount = 0;
+                openAdminModal();
+            } else {
+                footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 700);
+            }
+        });
+
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const enteredPin = document.getElementById('admin-pin-input').value.trim();
+            if (!enteredPin) return;
+
+            const enteredHash = await sha256Hex(enteredPin);
+            if (ADMIN_HASHES.includes(enteredHash)) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem('elrayes_admin_auth', '1');
+                closeAdminModal();
+                updateAdminUI();
+                showToast('تم التحقق بنجاح! يمكنك الآن إضافة الحالات');
+            } else {
+                showToast('رمز الدخول غير صحيح', true);
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-pin-input').focus();
+            }
+        });
+
+        let localUserStatuses = JSON.parse(localStorage.getItem('elrayes_user_statuses')) || [];
+        let currentLightboxIndex = 0;
+
+        function getAllStatuses() {
+            return [...FIXED_GITHUB_STATUSES, ...localUserStatuses];
+        }
+
+        function compressImageFile(file, maxWidth = 1200, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const offCanvas = document.createElement('canvas');
+                        offCanvas.width = w;
+                        offCanvas.height = h;
+                        const offCtx = offCanvas.getContext('2d');
+                        offCtx.drawImage(img, 0, 0, w, h);
+                        resolve(offCanvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function saveLocalStatuses() {
+            try {
+                localStorage.setItem('elrayes_user_statuses', JSON.stringify(localUserStatuses));
+            } catch (err) {
+                showToast('مساحة التخزين ممتلئة — احذف بعض الحالات القديمة أولاً', true);
+            }
+        }
+
+        document.getElementById('story-file-input').addEventListener('change', async (e) => {
+            if (!isAdminAuthenticated) return;
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+
+            for (const file of files) {
+                if (!file.type.startsWith('image/')) continue;
+                const compressedDataUrl = await compressImageFile(file, 1080, 0.82);
+                const cleanName = file.name.replace(/\.[^/.]+$/, '');
+                localUserStatuses.unshift({
+                    id: Date.now() + Math.random(),
+                    title: cleanName || 'حالة جديدة',
+                    image: compressedDataUrl,
+                    time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                    fixed: false
+                });
+            }
+
+            saveLocalStatuses();
+            renderStoriesStrip();
+            e.target.value = '';
+            showToast(`تمت إضافة ${files.length} حالة بنجاح!`);
+        });
+
+        function deleteStory(id, event) {
+            event.stopPropagation();
+            if (!isAdminAuthenticated) return;
+            localUserStatuses = localUserStatuses.filter(s => s.id !== id);
+            saveLocalStatuses();
+            renderStoriesStrip();
+            showToast('تم حذف الحالة');
+        }
+
+        function renderStoriesStrip() {
+            const strip = document.getElementById('stories-strip');
+            strip.innerHTML = '';
+            const allStatuses = getAllStatuses();
+
+            if (isAdminAuthenticated) {
+                const addBtn = document.createElement('button');
+                addBtn.type = 'button';
+                addBtn.onclick = () => document.getElementById('story-file-input').click();
+                addBtn.className = 'group flex flex-col items-center gap-2.5 shrink-0 focus:outline-none';
+                addBtn.innerHTML = `
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[3px] border-2 border-dashed border-sky-400/70 bg-sky-400/10 group-hover:bg-sky-400/20 group-hover:scale-105 transition-all duration-300 flex items-center justify-center relative">
+                        <i class="fa-solid fa-plus text-2xl sm:text-3xl text-sky-400"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-sky-300">إضافة حالة</span>
+                `;
+                strip.appendChild(addBtn);
+            }
+
+            if (allStatuses.length === 0 && !isAdminAuthenticated) {
+                const emptyMsg = document.createElement('div');
+                emptyMsg.className = 'glass-card rounded-2xl px-6 py-4 text-center text-slate-400 text-xs sm:text-sm';
+                emptyMsg.textContent = 'لا توجد حالات مضافة حالياً — ترقبوا أحدث التصميمات قريباً';
+                strip.appendChild(emptyMsg);
+                return;
+            }
+
+            allStatuses.forEach((story, index) => {
+                const storyEl = document.createElement('div');
+                storyEl.onclick = () => openLightbox(index);
+                storyEl.className = 'group flex flex-col items-center gap-2.5 shrink-0 cursor-pointer relative';
+                const deleteBadge = (isAdminAuthenticated && !story.fixed) ? `
+                    <button type="button" onclick="deleteStory(${story.id}, event)" title="حذف الحالة"
+                            class="absolute -top-1 -right-1 z-10 w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[10px] flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                ` : '';
+
+                storyEl.innerHTML = `
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[3px] bg-gradient-to-tr from-[#2589ff] via-sky-400 to-cyan-300 shadow-lg group-hover:scale-105 transition-transform duration-300 relative">
+                        ${deleteBadge}
+                        <div class="w-full h-full rounded-full bg-slate-950 p-1 overflow-hidden">
+                            <img src="${story.image}" alt="${escapeHTML(story.title)}" onerror="handleStatusImgError(this)" class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-slate-300 group-hover:text-sky-400 transition max-w-[96px] truncate">
+                        ${escapeHTML(story.title)}
+                    </span>
+                `;
+                strip.appendChild(storyEl);
+            });
+        }
+
+        /* =====================================================================
+           5. FULLSCREEN STORY LIGHTBOX VIEWER
+           ===================================================================== */
+        function openLightbox(index) {
+            const allStatuses = getAllStatuses();
+            if (!allStatuses.length) return;
+            currentLightboxIndex = index;
+            const modal = document.getElementById('design-lightbox');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateLightboxContent();
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('design-lightbox');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function navigateLightbox(step) {
+            const allStatuses = getAllStatuses();
+            if (!allStatuses.length) return;
+            currentLightboxIndex = (currentLightboxIndex + step + allStatuses.length) % allStatuses.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const allStatuses = getAllStatuses();
+            const item = allStatuses[currentLightboxIndex];
+            if (!item) return;
+
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-subtitle').textContent = `Mohamed Elrayes • ${item.time}`;
+            document.getElementById('lightbox-desc').textContent = item.title;
+            document.getElementById('lightbox-stage').innerHTML = `
+                <img src="${item.image}" alt="${escapeHTML(item.title)}" onerror="handleStatusImgError(this)" class="max-h-[68vh] w-auto max-w-full rounded-2xl shadow-2xl object-contain border border-white/10">
+            `;
+            document.getElementById('lightbox-whatsapp-link').href =
+                `https://wa.me/201019853631?text=${encodeURIComponent('السلام عليكم يا محمد، عجبني تصميم الحالة: ' + item.title)}`;
+
+            const progressContainer = document.getElementById('story-progress-container');
+            progressContainer.innerHTML = allStatuses.map((_, idx) => `
+                <div class="h-1 flex-1 rounded-full overflow-hidden bg-white/20">
+                    <div class="h-full transition-all duration-300 ${idx <= currentLightboxIndex ? 'w-full bg-sky-400' : 'w-0'}"></div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('design-lightbox');
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigateLightbox(1);
+            if (e.key === 'ArrowRight') navigateLightbox(-1);
+        });
+
+        /* =====================================================================
+           6. CLIENT REVIEWS SYSTEM (10 Pre-Populated Reviews + Instant Submit)
+           ===================================================================== */
+        const defaultReviews = [
+            { id: 101, name: "كريم عبد الرحمن", service: "تطوير موقع إلكتروني", rating: 5, comment: "بصراحة شغل احترافي جداً فوق الوصف! البشمهندس محمد الريس نفذلي الموقع بسرعة ودقة رهيبة والتصميم طلع عصري وسريع على الموبايل.", date: "منذ يومين" },
+            { id: 102, name: "سارة محمود", service: "تصميم جرافيك وهوية", rating: 5, comment: "ذوق راقي جداً في اختيار الألوان وتنفيذ الهوية البصرية والشعار. طلع الشكل النهائي يعبر عن مشروعي أحسن مما كنت متخيلة.", date: "منذ 3 أيام" },
+            { id: 103, name: "م. طارق السيد", service: "تطوير موقع إلكتروني", rating: 5, comment: "التزام تام بالمواعيد وتواصل محترم وسريع، والنتيجة النهائية فاقت توقعاتي بكتير. بالتوفيق دايماً يا هندسة!", date: "منذ 4 أيام" },
+            { id: 104, name: "أ. محمد سامح", service: "تصميمات تعليمية وشهادات", rating: 5, comment: "تصميمات الشهادات ولوحات الأوائل طلعت بفخامة عالية وتفاصيل دقيقة جداً، والطلاب واللي شافوها انبهروا بالنتيجة.", date: "منذ 5 أيام" },
+            { id: 105, name: "أ. محمد الراشدي", service: "تصميم جرافيك وهوية", rating: 5, comment: "فهم الفكرة من أول مرة وحولها لتصميم جذاب وواضح يخدم المحتوى التعليمي بأسلوب مميز جداً.", date: "منذ 6 أيام" },
+            { id: 106, name: "أ. طارق المنصور", service: "تصميمات تعليمية وشهادات", rating: 5, comment: "تنسيق رائع وتناسق ألوان يفتح النفس، والتعديلات كانت بتتم بمنتهى المرونة والسرعة.", date: "منذ أسبوع" },
+            { id: 107, name: "محمود حسن", service: "تصميم سوشيال ميديا", rating: 5, comment: "بوستات السوشيال ميديا فرقت جداً في شكل الصفحة وتفاعل الناس مع العروض والمنتجات، شغل يشد العين من أول ثانية.", date: "منذ أسبوع" },
+            { id: 108, name: "نورهان إبراهيم", service: "تصميم جرافيك وهوية", rating: 5, comment: "أكتر حاجة عجبتني الدقة في التفاصيل والالتزام بالوقت المتفق عليه، تجربة ممتازة ومش هتكون الأخيرة.", date: "منذ أسبوعين" },
+            { id: 109, name: "يوسف خالد", service: "تطوير موقع إلكتروني", rating: 5, comment: "موقع مرتب وسلس وسهل التصفح، والربط والتواصل على واتساب بقى أسهل وأسرع لعملائنا.", date: "منذ أسبوعين" },
+            { id: 110, name: "عمر عادل", service: "تصميم سوشيال ميديا", rating: 5, comment: "أفكار مبتكرة وتنفيذ نظيف جداً بعيد عن التكرار، أنصح أي حد عايز يطور شغله يتواصل معاه.", date: "منذ شهر" }
+        ];
+
+        let reviews = JSON.parse(localStorage.getItem('elrayes_reviews_v2')) || defaultReviews;
+
+        const stars = document.querySelectorAll('#star-selector i');
+        const ratingInput = document.getElementById('reviewer-rating');
+        const ratingLabel = document.getElementById('rating-label');
+        const ratingTexts = {
+            1: '(1 من 5)',
+            2: '(2 من 5)',
+            3: '(3 من 5 جيد)',
+            4: '(4 من 5 جيد جداً)',
+            5: '(5 من 5 ممتاز)'
+        };
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const val = parseInt(star.getAttribute('data-star'));
+                ratingInput.value = val;
+                ratingLabel.textContent = ratingTexts[val];
+                stars.forEach(s => {
+                    const sVal = parseInt(s.getAttribute('data-star'));
+                    s.classList.toggle('text-amber-400', sVal <= val);
+                    s.classList.toggle('text-slate-600', sVal > val);
+                });
+            });
+        });
+
+        function renderReviews() {
+            const list = document.getElementById('reviews-list');
+            const countEl = document.getElementById('reviews-count');
+            countEl.textContent = reviews.length;
+            list.innerHTML = '';
+
+            reviews.forEach(rev => {
+                const initials = rev.name.trim().charAt(0);
+                let starsHtml = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHtml += `<i class="fa-solid fa-star ${i <= rev.rating ? 'text-amber-400' : 'text-slate-700'} text-xs"></i>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-3xl p-6 space-y-3 review-enter';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2589ff] to-cyan-400 flex items-center justify-center text-slate-950 font-black text-lg shrink-0">
+                                ${escapeHTML(initials)}
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-white text-base">${escapeHTML(rev.name)}</h4>
+                                <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                                    <span class="text-xs text-sky-400 font-semibold">${escapeHTML(rev.service)}</span>
+                                    <span class="text-slate-600">&bull;</span>
+                                    <div class="flex items-center gap-0.5">${starsHtml}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-xs text-slate-400 shrink-0">${rev.date}</span>
+                    </div>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed pr-1">
+                        "${escapeHTML(rev.comment)}"
+                    </p>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        document.getElementById('review-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reviewer-name').value.trim();
+            const service = document.getElementById('reviewer-service').value;
+            const rating = parseInt(ratingInput.value) || 5;
+            const comment = document.getElementById('reviewer-comment').value.trim();
+            if (!name || !comment) return;
+
+            const timeStr = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            reviews.unshift({ id: Date.now(), name, service, rating, comment, date: `الآن (${timeStr})` });
+            localStorage.setItem('elrayes_reviews_v2', JSON.stringify(reviews));
+            renderReviews();
+
+            document.getElementById('reviewer-name').value = '';
+            document.getElementById('reviewer-comment').value = '';
+            showToast('شكراً لك! تم تسجيل ونشر رأيك بنجاح');
+        });
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Initial Render
+        updateAdminUI();
+        renderReviews();
+    </script>
+</body>
+</html>
